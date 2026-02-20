@@ -2,77 +2,114 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
-    --background-image-noise: linear-gradient(
-            to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
-        ),
-        url('/images/noise.png');
+    --color-primary: #990707;
+    --color-primary-content: #ffffff;
+    --color-dark: #111111;
+    --color-dark-lighter: #1a1a1a;
+    --color-dark-card: #181818;
+    --color-gray-light: #aaaaaa;
 }
 
 @layer base {
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        @apply bg-dark text-white;
+        font-family: var(--font-sans);
+    }
+
+    h1, h2, h3, h4, h5 {
+        @apply uppercase tracking-wider font-bold;
+    }
+
     h1 {
-        @apply text-4xl font-bold tracking-tight sm:text-5xl;
+        @apply text-4xl sm:text-5xl lg:text-6xl;
     }
 
     h2 {
-        @apply text-2xl font-bold sm:text-3xl;
+        @apply text-2xl sm:text-3xl lg:text-4xl;
     }
 
-    a:not(.btn) {
-        @apply underline transition hover:opacity-80;
+    h3 {
+        @apply text-xl sm:text-2xl;
     }
 
-    pre {
-        @apply p-6 overflow-x-auto rounded-lg;
+    a {
+        @apply no-underline text-white transition-colors duration-200;
     }
 
-    :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-gray-900 text-primary;
-        font-size: 0.9em;
+    a:hover {
+        @apply text-primary;
     }
 }
 
 @layer components {
-    .markdown {
-        > * {
-            @apply my-6;
-        }
-
-        :where(h1, h2) {
-            @apply mt-12 mb-6;
-        }
-
-        > :first-child {
-            @apply mt-0;
-        }
-
-        > :last-child {
-            @apply mb-0;
-        }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 bg-primary text-white cursor-pointer text-center font-semibold no-underline uppercase tracking-wider transition-all duration-200;
+        padding: 0.875rem 1.5rem;
+        font-size: 0.875rem;
+        border-radius: 0;
     }
 
-    .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
-        padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
-        font-size: var(--btn-font-size, 0.875rem);
-        border-radius: var(--btn-border-radius, 0.25rem);
+    .btn:hover {
+        @apply bg-white text-dark;
+    }
 
-        &:hover {
-            @apply bg-primary/85;
-        }
+    .btn-outline {
+        @apply bg-transparent border border-white text-white;
+    }
 
-        &:disabled {
-            @apply text-gray-400 bg-gray-700;
-        }
+    .btn-outline:hover {
+        @apply bg-white text-dark;
+    }
+
+    .btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
     }
 
     .btn-lg {
-        --btn-font-size: 1.125rem;
-        --btn-px: 1.5rem;
-        --btn-py: 1.125rem;
+        padding: 1.125rem 2rem;
+        font-size: 1rem;
+    }
+
+    .announcement-bar {
+        @apply bg-primary text-white text-center py-2 text-xs sm:text-sm uppercase tracking-widest font-semibold;
+    }
+
+    .section {
+        @apply py-12 sm:py-16 lg:py-20 px-4 sm:px-8 lg:px-16;
+    }
+
+    .product-card {
+        @apply bg-dark-card overflow-hidden cursor-pointer;
+    }
+
+    .product-card:hover .product-image {
+        @apply scale-105;
+    }
+
+    .product-image {
+        @apply w-full aspect-square object-cover transition-transform duration-500;
+    }
+
+    .category-card {
+        @apply relative overflow-hidden cursor-pointer;
+    }
+
+    .category-card:hover .category-overlay {
+        @apply bg-black/40;
+    }
+
+    .category-overlay {
+        @apply absolute inset-0 bg-black/60 flex items-center justify-center transition-all duration-300;
+    }
+
+    .collection-item {
+        @apply flex-shrink-0 w-48 sm:w-56 text-center;
     }
 }
